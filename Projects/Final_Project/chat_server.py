@@ -96,7 +96,7 @@ def run_server(port):
                     elif msg_type == "chat" and "message" in msg:
                         sender_nick = nicks.get(sock, str(addr))
                         print(f"{sender_nick}: {msg['message']}")
-                        broadcast(encode_packet({"type": "chat", "nick": sender_nick, "message": msg["message"],}))
+                        broadcast(encode_packet({"type": "chat", "nick": sender_nick, "message": msg["message"],}), sockets) #literally HOW did i delete the sockets argument between testing and submission???
     pass
 
 
